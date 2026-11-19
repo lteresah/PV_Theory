@@ -1,0 +1,27 @@
+# See docs at: https://mystmd.org/guide/frontmatter
+version: 1
+project:
+  id: 00114653-1e4a-46b5-9eed-2d252b9799cb
+  title: Theory of Photovoltaics
+  description: A self-made handbook of all the PV theory I came across in my career
+  keywords:
+    - Photovoltaics
+    - Solar
+    - Semiconductor
+    - Theory
+  # authors: [Teresa Le]
+  github: https://github.com/lteresah/PV_Theory
+  # To autogenerate a Table of Contents, run "jupyter book init --write-toc"
+  toc:
+    - title: Introduction
+      file: Introduction/Intro.md
+    - title: Characterization
+      children:
+        - file: Characterization/Capacitance-Voltage.md
+    
+site:
+  template: book-theme
+  options:
+    style: _static/custom.css
+  #   favicon: favicon.ico
+  #   logo: site_logo.png

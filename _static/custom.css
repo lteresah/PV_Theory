@@ -1,0 +1,64 @@
+/* Automatically style all Level 1 (#) Headers with a blue vertical bar */
+h1 {
+    color: #007fbe !important;      /* Clean Blue text */
+    border-bottom: 2px solid #007fbe; /* Soft horizontal divider line */
+    padding-bottom: 6px;
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
+}
+
+/* Automatically style all Level 2 (##) Headers with a blue vertical bar */
+h2 {
+    color: #007fbe !important;      /* Clean Blue text */
+    /* 🟢 AUTOMATIC DIVIDER ABOVE: */
+    border-top: 1px solid #cbd5e1 !important;    /* Clean grey divider line */
+    padding-top: 25px !important;                 /* Padding inside the line */
+    margin-top: 45px !important;                  /* Margin above the line to push it away */
+    
+    padding-bottom: 6px;
+    margin-bottom: 15px !important;
+}
+
+h2::before {
+    content: "";
+    display: inline-block;
+    width: 3px;
+    height: 1.1em;
+    background-color: #007fbe;       /* Blue accent block */ 
+    margin-right: 10px;
+    vertical-align: -0.15em;
+    border-radius: 3px;
+}
+
+/* Automatically style all Level 3 (###) Headers */
+h3 {
+    color: #007fbec5 !important;
+    margin-top: 25px !important;
+    margin-bottom: 10px !important;
+}
+
+/* Highlight box class for specific sections */
+.highlight-section {
+    background-color: #f8fafc;       /* Light grey/blue background */
+    padding: 20px;
+    border-left: 6px solid #0284c7;  /* Deep blue left border */
+    border-radius: 6px;
+    margin: 25px 0;
+} 
+/* -----------  Clickable Dropdown Styling  --------------------- */
+/* 1. Style the Clickable Dropdown Header/Title */
+details summary {
+    font-size: 1rem !important;          /* Adjust the title font size */
+    background-color: #1b567430 !important;  /* Light grey/blue background */
+    padding: 6px 12px !important;         /* Breathing room inside the bar */
+    border-radius: 6px !important;         /* Rounded corners */
+    font-weight: 500 !important;           /* Semi-bold text */
+    cursor: pointer !important;            /* Pointer hand icon on hover */
+}
+/* --------------------------------------------------------------- */
+
+/* Tell the theme to honor the exact column widths specified in the Markdown */
+table {
+    width: 100% !important;
+}
+/*---------------------------------------------------------------------------*/
