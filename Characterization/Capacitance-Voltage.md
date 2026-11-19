@@ -1,13 +1,13 @@
 # Capacitance-Voltage (C-V)
 
-C-V profiling is the industry-standard method to non-destructively map **active carrier concentration ($N$)** as a physical function of **depth ($W$)** into a semiconductor wafer or epitaxial layer.
+C-V profiling is the industry-standard method to non-destructively map **active carrier concentration ($N$)** as a physical function of **depth ($W$)** relative to the junction interface.
 
 While doping profiling is a primary application, C-V sweeps are incredibly versatile. Because capacitance directly tracks charge modulation at interfaces, across dielectrics, and within depletion regions, it is used to diagnose a wide range of material, device, and process parameters.
 
 ## Use Cases
 
 :::{card} **Primary Focus: Doping Profiling**
-On this page, we focus on the theory behind using Capacitance-Voltage measurements to map **active carrier concentration ($N$)** as a physical function of **depth ($W$)** into a semiconductor wafer or epitaxial layer.
+On this page, we focus on the theory behind using Capacitance-Voltage measurements to map **active carrier concentration ($N$)** as a physical function of **depth ($W$)** relative to the junction interface.
 
 When we talk about the **"active"** concentration (often denoted as $N_A$ or $N_D$), we are referring to the ionized dopant atoms that are physically locked into the semiconductor's crystal lattice.
 
@@ -101,134 +101,262 @@ Beyond the basic junction types, there are three critical factors to keep in min
 ---
 ### Theory: One-Sided Junction
 
-In a one-sided junction—such as a heavily asymmetric $p^+-n$ diode, an $n^+-p$ diode, or a metal-semiconductor Schottky barrier contact—one side of the interface has a carrier concentration orders of magnitude higher than the other. 
+In an asymmetric one-sided junction (such as a $p^+-n$ diode, an $n^+-p$ diode, or a metal-semiconductor Schottky barrier contact), one side of the interface is doped orders of magnitude higher than the other ($N_{heavy} \gg N_{light}$). As a result, the space-charge (depletion) region extends almost exclusively into the lightly doped semiconductor ($W \approx x_{light}$), allowing us to profile its local dopant concentration directly.
 
-This asymmetry allows us to treat the lighter-doped semiconductor as the sole region undergoing physical modulation, making it the ideal structure to extract local dopant concentration profiles non-destructively.
+**Derivation Summary Table:**
 
-**Summary of Extraction Steps:**
+:::{table}
+:class: fixed-table c1-25 c2-25 c3-50
 
-```{list-table}
-:widths: 35 35 30
-:header-rows: 1
+| Step / Physical Action | Core Mathematical Expression | Physical Mechanism |
+| :--- | :--- | :--- |
+| **1. Apply DC Reverse Bias ($V$)** | $W(V) = \sqrt{\frac{2\varepsilon_s (V_{bi} - V)}{q N_D}}$ | Widens the space-charge depletion width ($W$) by pushing mobile majority carriers away from the interface. |
+| **2. Superimpose AC Signal ($v_{ac}$)** | $C = \frac{dQ}{dV} = \frac{\varepsilon_s A}{W}$ | Dynamically modulates charge exclusively at the depletion boundaries, creating a measurable differential capacitance. |
+| **3. Sweep the DC Reverse Voltage** | $\frac{d(1/C^2)}{dV} = -\frac{2}{q \varepsilon_s A^2 N(W)}$ | Shifts the probing boundary into the bulk; the rate of change of $1/C^2$ tracks the local dopant density. |
+| **4. Map Concentration vs. Depth** | $N(W) \longleftrightarrow W(V) = \frac{\varepsilon_s A}{C(V)}$ | Pair each calculated active concentration point with its exact physical depth from the junction. |
 
-* - Step
-  - Mathematical Relation
-  - Physical Meaning
-* - **1. Measure Capacitance**
-  - $C_{meas}(V)$
-  - High-frequency small-signal capacitance response under DC reverse bias.
-* - **2. Calculate Depth**
-  - $W = \frac{\varepsilon_s A}{C_{meas}}$
-  - Maps the instantaneous position of the depletion edge into the wafer bulk.
-* - **3. Compute Slope**
-  - $\frac{d(1/C_{meas}^2)}{dV}$
-  - Tracks how rapidly the space-charge boundary expands per unit potential.
-* - **4. Extract Doping**
-  - $N(W) = -\frac{2}{q \varepsilon_s A^2 [\text{Slope}]}$
-  - Resolves the active uncompensated carrier density at depth $W$.
-```
+:::
 
-:::{dropdown} Depletion Region & Charge Neutrality
+:::{dropdown} Step 1: Applying Reverse DC Voltage & Establishing the Depletion Width
+:open:
 
-Consider a one-dimensional, abrupt $p^+-n$ junction where the acceptor concentration on the p-side ($N_A$) is vastly larger than the donor concentration on the n-side ($N_D$), such that:
+**Physics of the Space-Charge Region**
 
-$$N_A \gg N_D$$
+Consider an abrupt $p^+-n$ junction. We define the following physical parameters:
+*   **$x = 0$**: The metallurgical junction interface.
+*   **$x_p$**: The physical penetration depth of the depletion region into the p-side.
+*   **$x_n$**: The physical penetration depth of the depletion region into the n-side.
+*   **$\rho_p$ and $\rho_n$**: The volumetric charge densities ($\text{C/cm}^3$) in the depleted regions.
 
-Across the metallurgical junction ($x = 0$), mobile carriers diffuse across the interface until an equilibrium electric field is established. This leaves behind uncompensated, ionized dopants within a space-charge depletion region:
-*   Negatively ionized acceptors on the p-side: $\rho = -q N_A$ for $-x_p \le x \le 0$
-*   Positively ionized donors on the n-side: $\rho = +q N_D$ for $0 \le x \le x_n$
+In the depletion approximation, we assume the depletion region is completely swept of free mobile carriers, leaving only the fixed, ionized dopants:
+*   On the p-side ($-x_p \le x < 0$): $\rho_p = -q N_A$
+*   On the n-side ($0 < x \le x_n$): $\rho_n = +q N_D$
 
-Global charge neutrality mandates that the total negative charge per unit area balances the total positive charge per unit area:
+Where $q$ is the elementary charge ($1.602 \times 10^{-19}\text{ C}$). Global charge neutrality per unit area across the junction requires that the total negative charge balances the total positive charge:
 
-$$q N_A x_p = q N_D x_n$$
+$$\rho_p x_p + \rho_n x_n = 0 \implies q N_A x_p = q N_D x_n$$
 
-Because $N_A \gg N_D$, the penetration depth into the heavily doped side is negligible compared to the lightly doped side:
+Because the p-side is heavily doped compared to the n-side ($N_A \gg N_D$), the depletion region extends much deeper into the n-side:
 
 $$x_p = \left( \frac{N_D}{N_A} \right) x_n \ll x_n$$
 
-Thus, the total depletion width $W = x_n + x_p$ extends almost entirely into the lightly doped n-type material:
+Therefore, the total physical depletion width $W$ is approximately equal to the penetration depth into the lightly doped n-type material:
 
-$$W \approx x_n$$
-:::
+$$W = x_n + x_p \approx x_n$$
 
-:::{dropdown} Applying Reverse Bias: Potential & Poisson's Equation
+**Poisson's Equation under Reverse DC Bias**
 
-Under thermal equilibrium, an internal built-in potential barrier ($V_{bi}$) opposes further carrier diffusion. When an external voltage $V$ is applied across the junction (where $V$ is defined as negative for reverse bias, i.e., $V = -V_R$):
-*   The total electrostatic potential drop across the depletion region increases to $(V_{bi} - V)$.
-*   This stronger field pushes mobile electrons further back into the bulk of the n-type semiconductor, widening the depletion region $W$.
+Under thermal equilibrium, an internal built-in potential barrier ($V_{bi}$) opposes carrier diffusion. When we apply an external reverse bias voltage $V$ (defined as negative, making the total potential barrier $V_{bi} - V$), the electric field increases, pushing mobile majority carriers further away from the interface and widening $W$.
 
-To calculate the relationship between $W$ and the applied potential, we solve the one-dimensional Poisson's equation across the n-side depletion region ($0 \le x \le W$):
+We solve the 1D Poisson equation across the space-charge layer on the lightly doped n-side ($0 \le x \le W$):
 
-$$\frac{d^2 \phi(x)}{dx^2} = -\frac{\rho(x)}{\varepsilon_s} = -\frac{q N_D}{\varepsilon_s}$$
+$$\frac{d^2 \phi(x)}{dx^2} = -\frac{\rho_n}{\varepsilon_s} = -\frac{q N_D}{\varepsilon_s}$$
 
-Where $\varepsilon_s = \varepsilon_r \varepsilon_0$ is the semiconductor permittivity. 
+* $\phi(x)$ is the electrostatic potential (voltage) at a physical position $x$
+* $\varepsilon_s$ is the semiconductor permittivity ($\varepsilon_s = \varepsilon_r \varepsilon_0$).
 
-Integrating once with the electric field boundary condition ($\mathcal{E}(W) = -\left.\frac{d\phi}{dx}\right|_{x=W} = 0$, meaning the electric field vanishes at the edge of the neutral bulk):
+Integrating once with the boundary condition that the electric field ($\mathcal{E} = -d\phi/dx$) must vanish at the edge of the neutral bulk ($\mathcal{E}(W) = 0$):
 
-$$\frac{d\phi(x)}{dx} = -\frac{q N_D}{\varepsilon_s} (x - W)$$
+$$\frac{d\phi(x)}{dx} = -\frac{q N_D}{\varepsilon_s}(x - W)$$
 
-Integrating a second time with the potential boundary conditions ($\phi(0) = 0$ and $\phi(W) = V_{bi} - V$):
+Integrating a second time across the potential boundary conditions ($\phi(0) = 0$ and $\phi(W) = V_{bi} - V$):
 
 $$\int_0^{V_{bi} - V} d\phi = -\frac{q N_D}{\varepsilon_s} \int_0^W (x - W) \, dx$$
 
-Evaluating this definite integral yields the total potential drop:
+$$V_{bi} - V = \frac{q N_D}{2\varepsilon_s} W^2$$
 
-$$V_{bi} - V = \frac{q N_D}{2 \varepsilon_s} W^2$$
+Rearranging this expression yields the depletion width $W$ as a function of the applied DC voltage:
 
-Solving for the depletion width $W$ gives the classic square-root dependence on applied reverse bias:
-
-$$W(V) = \sqrt{\frac{2 \varepsilon_s (V_{bi} - V)}{q N_D}}$$
-
+$$W(V) = \sqrt{\frac{2\varepsilon_s(V_{bi} - V)}{q N_D}}$$
 :::
 
-:::{dropdown} Capacitance as a Function of Depletion Width
+::::{dropdown} Step 2: Applying a Small-Signal AC Voltage & Differential Capacitance
 
-The depletion region behaves as a dielectric medium with thickness $W$. The conductive neutral bulk regions on either side act as the plates of a capacitor.
+**The Need for an AC Signal**
 
-When a small-signal AC voltage ($v_{ac}$) is superimposed on top of the DC reverse bias ($V$), it does not modulate charge throughout the entire volume of the depletion zone. Instead, it dynamically injects and extracts free carriers **only at the outer edge of the depletion boundary** ($x = W$).
+A static DC reverse bias creates a stable depletion width $W$, but because the depletion region acts as an insulator, no steady conduction current flows. To measure the capacitance, we must dynamically modulate the charge boundary.
 
-The differential junction capacitance per unit area ($C$) is defined by the incremental charge modulated per unit change in voltage:
+:::{dropdown} Details:
 
-$$C = \frac{dQ}{dV} = \frac{d(q N_D W)}{dV} = q N_D \frac{dW}{dV}$$
+**Why No Current Flow Prevents a DC Capacitance Measurement**
 
-Taking the derivative of our depletion width expression with respect to $V$:
+By definition, capacitance is the ability of a system to store electrical charge per unit voltage:
 
-$$\frac{dW}{dV} = -\frac{1}{2} \sqrt{\frac{2 \varepsilon_s}{q N_D (V_{bi} - V)}} \cdot \frac{1}{q N_D} = -\frac{\varepsilon_s}{q N_D W}$$
+$$C = \frac{Q}{V}$$
 
-Substituting $\frac{dW}{dV}$ back into the differential capacitance definition:
+In an ideal reverse-biased junction:
+* The space-charge depletion region is stripped of mobile charge carriers; it acts like an **electrical insulator** (a dielectric barrier).
+* If you apply only a steady DC voltage ($V_{DC}$), a fixed depletion width $W$ forms, storing a fixed total ionized charge $Q$.
+* Once this equilibrium width forms, **no continuous conduction current flows** (aside from a tiny, negligible thermal leakage current, $I_{leak} \approx 0$).
 
-$$C = q N_D \left| \frac{dW}{dV} \right| = \frac{\varepsilon_s}{W}$$
+**The Hardware Problem**
 
-For a device with contact area $A$, the total measured differential capacitance ($C_{meas} = C \cdot A$) is:
+Electrical instruments **cannot directly count or read static charge ($Q$)**. An LCR meter or parameter analyzer does not have an "electrostatic charge counter" probe; it only has voltmeters and ammeters that measure:
+1. Voltage drops ($\Delta V$)
+2. Electric current ($I(t) = \frac{dQ}{dt}$)
+
+If you keep the DC voltage constant:
+
+$$I_{DC} = \frac{dQ}{dt} = 0$$
+
+Because the current is zero, the instrument sees an infinite DC resistance ($R_{DC} = \infty$). There is no electrical signal flowing into or out of the terminals for the instrument to detect. **Without moving charge, there is no current, and without current, no instrument can measure $Q$ or $C$.**
+
+**The Solution: Displacement Current via AC Small-Signal**
+
+To measure the capacitance without breaking down the junction, we must force charge to flow back and forth across the external leads *without* conducting electrons across the insulating depletion barrier. 
+
+We do this by superimposing a small, high-frequency sinusoidal AC signal ($v_{ac}$) on top of the static DC bias:
+
+$$V(t) = V_{DC} + v_{ac} \sin(\omega t)$$
+
+Where:
+* $V_{DC}$ is the reverse bias (e.g., $-2\text{ V}$) setting the probing depth $W$.
+* $v_{ac}$ is the small AC amplitude (typically $10\text{–}30\text{ mV}$).
+* $\omega = 2\pi f$ is the angular frequency (typically $1\text{ MHz}$).
+
+**What Happens Physically at the Junction Boundary**
+
+As the applied voltage oscillates slightly around $V_{DC}$:
+* **When voltage becomes slightly more negative ($V_{DC} - v_{ac}$):** The depletion width expands by a tiny amount $\Delta W$. A slice of majority electrons is pushed out of the depletion edge, leaving behind exposed donor ions. A tiny puff of negative charge flows out of the terminal.
+* **When voltage becomes slightly less negative ($V_{DC} + v_{ac}$):** The depletion width contracts by $\Delta W$. Electrons rush back in to neutralize the exposed ions at the edge. A tiny puff of charge flows back in.
+
+This back-and-forth sloshing of electrons at the depletion edge ($x = W$) produces an alternating **displacement current** ($i_{ac}(t)$) in the external circuit:
+
+$$i_{ac}(t) = \frac{dQ}{dt} = \frac{dQ}{dV} \cdot \frac{dV(t)}{dt} = C_{diff} \cdot \frac{d}{dt}\left[ v_{ac} \sin(\omega t) \right]$$
+
+Taking the time derivative of the AC voltage:
+
+$$i_{ac}(t) = C_{diff} \cdot \omega v_{ac} \cos(\omega t)$$
+
+
+**Where Did $v_{ac}$ Go in the Final Formula?**
+
+The answer is: **It cancels out in the definition of impedance ($Z$)!**
+
+When the instrument measures the device, it measures two physical signals simultaneously:
+1. The applied AC voltage: $v_{ac}(t) = v_{ac} \sin(\omega t)$
+2. The resulting AC displacement current: $i_{ac}(t) = i_{ac} \cos(\omega t) = i_{ac} \sin(\omega t + 90^\circ)$
+
+Notice that the current leads the voltage by a **$90^\circ$ phase shift ($\pi/2$)**, which is the universal hallmark of a pure capacitor! 
+
+The instrument calculates the magnitude of the capacitive impedance ($|Z_C|$):
+
+$$|Z_C| = \frac{\text{Measured AC Voltage Amplitude}}{\text{Measured AC Current Amplitude}} = \frac{v_{ac}}{i_{ac}}$$
+
+Substituting our equation for the current amplitude ($i_{ac} = C_{diff} \cdot \omega v_{ac}$):
+
+$$|Z_C| = \frac{v_{ac}}{\omega C_{diff} v_{ac}} = \frac{1}{\omega C_{diff}}$$
+
+Notice what happened: **$v_{ac}$ canceled out completely!**
+
+Solving for the differential capacitance $C_{diff}$:
+
+$$C_{diff} = \frac{1}{\omega |Z_C|} = \frac{i_{ac}}{\omega v_{ac}}$$
+
+* In the physical hardware, the instrument measures the peak current $i_{ac}$ generated by the known $v_{ac}$ at frequency $\omega$ to calculate $C_{diff}$.
+* In the theoretical physics derivations, we take the small-signal limit where the AC amplitude approaches zero ($v_{ac} \to 0$ or $\Delta V \to 0$):
+  $$C_{diff} = \lim_{\Delta V \to 0} \frac{\Delta Q}{\Delta V} = \frac{dQ}{dV} = \frac{\varepsilon_s A}{W}$$
+* The above is derived in the next subsection, **Small-Signal-Modulation**.
+
+
+**Why It Must Be a "Small-Signal" ($v_{ac} \ll V_{bi} - V_{DC}$)**
+
+The relationship between depletion width and voltage is nonlinear ($W \propto \sqrt{V}$). 
+
+If $v_{ac}$ were large (e.g., $1\text{–}2\text{ V}$), the depletion width would swing wildly, causing the capacitance itself to change significantly over the course of a single AC cycle, creating severe harmonic distortion and invalidating the parallel-plate formula.
+
+By keeping $v_{ac}$ small ($10\text{–}30\text{ mV}$):
+1. The local curvature of the $C\text{-}V$ curve behaves as a nearly **linear tangent line**.
+2. The depletion width only wiggles by a fraction of an atomic layer at $x = W$.
+3. We measure the true instantaneous **differential capacitance** $\frac{dQ}{dV}$ localized exactly at depth $W(V_{DC})$.
+:::
+
+**Small-Signal Modulation**
+
+We superimpose a tiny, high-frequency AC voltage ($v_{ac}$, typically $10\text{–}30\text{ mV}$ at $1\text{ MHz}$) on top of our DC reverse bias $V$. This fast oscillating voltage rapidly injects and extracts free majority carriers at the very edge of the depletion boundary ($x = W$).
+
+The differential junction capacitance _per unit area_, or _specific_ Capacitance ($C'$), represents the change in charge per unit change in voltage:
+
+$$C' = \frac{dQ}{dV} = q N_D \left| \frac{dW}{dV} \right|$$
+
+Taking the derivative of our depletion width expression with respect to the voltage:
+
+$$\frac{dW}{dV} = -\frac{1}{2} \sqrt{\frac{2\varepsilon_s}{q N_D (V_{bi} - V)}} \cdot \frac{1}{q N_D} = -\frac{\varepsilon_s}{q N_D W}$$
+
+Substituting this back into the capacitance definition:
+
+$$C' = q N_D \cdot \frac{\varepsilon_s}{q N_D W} = \frac{\varepsilon_s}{W}$$
+
+For a device with a defined contact area $A$, the _total_ measured differential capacitance is:
 
 $$C_{meas} = \frac{\varepsilon_s A}{W}$$
 
-This confirms that the depletion capacitance behaves identically to an ideal parallel-plate capacitor whose plate spacing $W$ is directly controlled by the DC bias.
+This demonstrates that the junction behaves physically as a parallel-plate capacitor whose plate spacing $W$ is dynamically controlled by the applied DC voltage.
 
-:::
+::::
 
-:::{dropdown} Extracting the Carrier Concentration Profile: $N(W)$ vs. $W$
+:::{dropdown} Step 3: Changing the DC Voltage & The Mott-Schottky Relationship
 
-To relate the measurable electrical quantities ($C$ and $V$) directly to the material properties ($N_D$ and $W$), we express the capacitance equation in its inverse-square form:
+**Tracking the Capacitance Change**
+
+As we step the DC voltage to a more negative reverse bias, the depletion width $W$ expands. Since capacitance is inversely proportional to $W$, the measured capacitance $C_{meas}$ decreases.
+
+Expressing our parallel-plate capacitance equation in its inverse-squared form:
 
 $$\frac{1}{C_{meas}^2} = \frac{W^2}{\varepsilon_s^2 A^2}$$
 
-Substitute the expression for $W^2 = \frac{2 \varepsilon_s (V_{bi} - V)}{q N_D}$:
+Substituting the expression for $W^2$ from Poisson's equation:
 
-$$\frac{1}{C_{meas}^2} = \frac{2 (V_{bi} - V)}{q \varepsilon_s A^2 N_D}$$
+$$\frac{1}{C_{meas}^2} = \frac{2(V_{bi} - V)}{q \varepsilon_s A^2 N_D}$$
 
-This is the celebrated **Mott-Schottky relationship**. It demonstrates that for a uniformly doped semiconductor, plotting \$1/C_{meas}^2\$ against the applied voltage $V$ yields a straight line.
+This is the **Mott-Schottky relationship**. It shows that for a uniformly doped semiconductor, a plot of $1/C_{meas}^2$ against the applied DC voltage $V$ yields a straight line where:
+*   The **slope** of the line is inversely proportional to the doping density $N_D$.
+*   The **$x$-intercept** ($1/C^2 = 0$) identifies the built-in potential $V_{bi}$.
+:::
 
-To extract the local carrier concentration when doping is non-uniform ($N_D = N(W)$), we differentiate \$1/C_{meas}^2\$ with respect to the applied DC voltage $V$:
+:::{dropdown} Step 4: Extracting the Local Doping Profile $N(W)$ vs. Depth $W$
 
-$$\frac{d(1/C_{meas}^2)}{dV} = -\frac{2}{q \varepsilon_s A^2 N(W)}$$
+**Handling Non-Uniform Doping Profiles**
 
-Rearranging this derivative gives the fundamental profiling equation for the **carrier concentration at the depletion edge**:
+In real-world devices, the active dopant concentration is not constant and varies as a function of depth: $N_D = N(W)$. 
 
-$$N(W) = -\frac{2}{q \varepsilon_s A^2 \left[ \frac{d(1/C_{meas}^2)}{dV} \right]}$$
+When the DC bias is stepped by an infinitesimal increment $dV$, the depletion width expands by $dW$. The incremental charge uncovered in this newly depleted slice of thickness $dW$ is:
 
-Simultaneously, the physical depth corresponding to that exact concentration point is extracted directly from the capacitance measured at that bias:
+$$dQ = q A N(W) \, dW$$
+
+Because the measured differential capacitance at that bias defines the instantaneous plate separation:
 
 $$W(V) = \frac{\varepsilon_s A}{C_{meas}(V)}$$
 
+Taking the differential of this relationship:
+
+$$W = \frac{\varepsilon_s A}{C_{meas}} \implies dW = d\left(\frac{\varepsilon_s A}{C_{meas}}\right) = -\frac{\varepsilon_s A}{C_{meas}^2} \, dC_{meas}$$
+
+**Deriving the Doping Profile Formula**
+
+Substituting $dW$ into our incremental charge expression:
+
+$$dQ = -q \varepsilon_s A^2 N(W) \frac{dC_{meas}}{C_{meas}^2}$$
+
+Since $C_{meas} = \frac{dQ}{dV}$, we divide both sides of our equation by $dV$:
+
+$$C_{meas} = -q \varepsilon_s A^2 N(W) \frac{1}{C_{meas}^2} \frac{dC_{meas}}{dV} \implies C_{meas}^3 = -q \varepsilon_s A^2 N(W) \frac{dC_{meas}}{dV}$$
+
+Now, consider the mathematical derivative of $1/C_{meas}^2$ with respect to $V$:
+
+$$\frac{d(1/C_{meas}^2)}{dV} = -\frac{2}{C_{meas}^3} \frac{dC_{meas}}{dV}$$
+
+This means that:
+
+$$\frac{1}{C_{meas}^3}\frac{dC_{meas}}{dV} = -\frac{1}{2}\frac{d(1/C_{meas}^2)}{dV}$$
+
+Substituting this identity back into our expression:
+
+$$1 = \frac{1}{2} q \varepsilon_s A^2 N(W) \frac{d(1/C_{meas}^2)}{dV}$$
+
+Rearranging directly solves for the **local carrier concentration $N(W)$**:
+
+$$N(W) = -\frac{2}{q \varepsilon_s A^2 \left[ \frac{d(1/C_{meas}^2)}{dV} \right]}$$
+
+By numerically calculating the slope $\frac{d(1/C_{meas}^2)}{dV}$ at each DC voltage step, you obtain $N(W)$. Simultaneously, evaluating $W(V) = \frac{\varepsilon_s A}{C_{meas}(V)}$ at that same voltage provides the corresponding depth coordinate, yielding a continuous, non-destructive depth profile of the active dopants.
 :::
