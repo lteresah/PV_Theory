@@ -1,3 +1,4 @@
+/* ----------------- HEADER OVERRIDE SECTION ------------------------- */
 /* Automatically style all Level 1 (#) Headers with a blue vertical bar */
 h1 {
     color: #007fbe !important;      /* Clean Blue text */
@@ -10,7 +11,7 @@ h1 {
 /* Automatically style all Level 2 (##) Headers with a blue vertical bar */
 h2 {
     color: #007fbe !important;      /* Clean Blue text */
-    /* 🟢 AUTOMATIC DIVIDER ABOVE: */
+    /*  AUTOMATIC DIVIDER ABOVE: */
     border-top: 1px solid #cbd5e1 !important;    /* Clean grey divider line */
     padding-top: 25px !important;                 /* Padding inside the line */
     margin-top: 45px !important;                  /* Margin above the line to push it away */
@@ -36,9 +37,11 @@ h3 {
     margin-top: 25px !important;
     margin-bottom: 10px !important;
 }
+/* =============================================================================================== */
+/* ---------------------- MYST DIRECTIVE OVERRIDE SECTION ----------------------------------*/
+
 
 /* -----------  Clickable Dropdown Styling  --------------------- */
-/* 1. Style the Clickable Dropdown Header/Title */
 details summary {
     font-size: 1rem !important;          /* Adjust the title font size */
     background-color: #1b567430 !important;  /* Light grey/blue background */
@@ -47,7 +50,27 @@ details summary {
     font-weight: 500 !important;           /* Semi-bold text */
     cursor: pointer !important;            /* Pointer hand icon on hover */
 }
-/* --------------------------------------------------------------- */
+
+/* 1. Global Font Size & Padding for the Title Bar */
+.admonition > .admonition-title,
+aside[class*="admonition"] > .admonition-title,
+aside[class*="admonition"] > header,
+.admonition header {
+    font-size: 1rem !important;        /* Title size */
+    font-weight: 700 !important;
+    padding: 8px 12px !important;
+}
+
+/* Ensure any nested spans, bold tags, or icons scale to match */
+.admonition > .admonition-title *,
+aside[class*="admonition"] > .admonition-title * {
+    font-size: 1.25rem !important;
+} 
+/*---------------------------------------------------------------------------- */
+
+
+/* ======================================================================================== */
+
 /* ----------Base setup for any custom-sized table---------------- */
 
 .fixed-table table {
@@ -89,4 +112,40 @@ details summary {
 .c3-45 th:nth-child(3), .c3-45 td:nth-child(3) { width: 45%; }
 .c3-50 th:nth-child(3), .c3-50 td:nth-child(3) { width: 50%; }
 .c3-60 th:nth-child(3), .c3-60 td:nth-child(3) { width: 60%; }
+
+/* Blue Theme */
+.th-blue th {
+    background-color: #007fbe !important;
+    color: #ffffff !important;            
+    border-bottom: 2px solid #005680 !important;
+}
+
+/* Orange Theme */
+.th-amber th {
+    background-color: #ce8810 !important;
+    color: #ffffff !important;            
+    border-bottom: 2px solid #8c5c0a !important;
+}
+
+/* 💚 Green Theme (Methodology, Success Steps, Pro Tips) */
+.th-green th {
+    background-color: #10b981 !important; /* Emerald Green */
+    color: #ffffff !important;            /* White Text */
+    border-bottom: 2px solid #047857 !important;
+}
+
+/* 🖤 Dark Slate Theme (Formal Theory, Reference Tables) */
+.th-slate th {
+    background-color: #334155 !important; /* Cool Charcoal/Slate */
+    color: #ffffff !important;            /* White Text */
+    border-bottom: 2px solid #1e293b !important;
+}
+
+/* 🤍 Light Grey Theme (Minimalist, Low-Emphasis) */
+.th-grey th {
+    background-color: #f1f5f9 !important; /* Clean Light Grey */
+    color: #0f172a !important;            /* Dark Slate Text for high contrast */
+    border-bottom: 2px solid #cbd5e1 !important;
+}
+
 /*-------------------------------------------------------------------*/

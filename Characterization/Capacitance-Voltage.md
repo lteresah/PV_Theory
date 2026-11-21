@@ -43,62 +43,6 @@ To measure this physical system, two voltage signals are applied simultaneously 
 
 As the DC bias is swept to widen the depletion region, the measured capacitance decreases (just like pulling the plates of a parallel-plate capacitor further apart). By tracking exactly how fast the capacitance changes as the voltage changes, we can map out how the charges are physically distributed inside the semiconductor, revealing the material's carrier and doping profile.
 
-### Important Considerations
-
-When analyzing Capacitance-Voltage (C-V) data to extract carrier concentration, the mathematical treatment depends entirely on the physical structure of your junction. There are several distinct theoretical approaches based on the junction symmetry and the doping transition profile.
-
-
-::::::{dropdown} 1. Junction Architecture: One-Sided vs. Two-Sided
-
-The first major distinction is whether the depletion region widens into one or both sides of the junction:
-
-:::::{card}
-
-::::{tab-set}
-:::{tab-item} One-Sided Junction
-Applies to: $p^+-n$, $n^+-p$ junctions or Schottky diodes
-* *The Setup*: One side of the junction is doped orders of magnitude more heavily than the other, or a metal-semiconductor contact is used.
-* *The Treatment*: The depletion region extends almost entirely into the lightly doped side. The C-V slope directly yields the **true doping concentration ($N$)** of that lighter side.
-:::
-:::{tab-item} Two-Sided Junction
-Applies to: Symmetric or Moderately Asymmetric p-n junctions
-* *The Setup*: Both sides of the junction have comparable doping levels.
-* *The Treatment*: The depletion region widens into both sides simultaneously. The C-V slope yields an **effective concentration ($N^*$)**, which is the harmonic sum of both sides:
-$$\frac{1}{N^*} = \frac{1}{N_D} + \frac{1}{N_A}$$
-:::
-::::
-:::::
-::::::
-
-
-::::::{dropdown} 2. Doping Profile Type: Abrupt vs. Graded
-
-The second distinction is how the transition from p-type to n-type doping behaves at the metallurgical boundary:
-:::::{card}
-::::{tab-set}
-
-:::{tab-item} Abrupt (Step) Junctions
-* *The Setup*: The doping transitions instantly at the interface (common in molecular beam epitaxy or sharp ion implants).
-* *The Treatment*: The depletion width varies with the square root of voltage. The doping profile is extracted from the local slope of a **$1/C^2$ vs. $V$** plot.
-:::
-:::{tab-item} Linearly Graded Junctions
-* *The Setup*: The doping profile transitions smoothly and linearly across the interface (common in deep thermal diffusion).
-* *The Treatment*: The depletion width varies with the cube root of voltage. The transition rate (grade constant $a$) must be extracted using a **$1/C^3$ vs. $V$** plot.
-:::
-::::
-:::::
-::::::
-
-:::{dropdown} 3. Other Considerations
-
-Beyond the basic junction types, there are three critical factors to keep in mind when setting up a C-V profile:
-
-*   **Measurement Frequency:** C-V is typically run at a high frequency ($1\text{ MHz}$). If your semiconductor has high defect densities (traps), these traps cannot respond at $1\text{ MHz}$, meaning you only measure the shallow dopants. If you run at low frequency (quasi-static), both traps and dopants respond, altering the apparent concentration profile.
-*   **Deep-Level Transient Spectroscopy (DLTS):** If you want to characterize those defect traps, you can pulse the voltage and monitor how the capacitance recovers over time at different temperatures. This transient variation of C-V is used to map deep-level trap states.
-*   **The MOS Capacitor (MOSCAP) Exception:** If you are profiling a MOS structure rather than a p-n diode, you must ensure the device stays strictly in the **depletion regime** during the sweep. If the voltage sweeps too far and forces the surface into accumulation or inversion, the simple depletion approximation math breaks down.
-
-:::
----
 ### Theory: One-Sided Junction
 
 In an asymmetric one-sided junction (such as a $p^+-n$ diode, an $n^+-p$ diode, or a metal-semiconductor Schottky barrier contact), one side of the interface is doped orders of magnitude higher than the other ($N_{heavy} \gg N_{light}$). As a result, the space-charge (depletion) region extends almost exclusively into the lightly doped semiconductor ($W \approx x_{light}$), allowing us to profile its local dopant concentration directly.
@@ -106,7 +50,7 @@ In an asymmetric one-sided junction (such as a $p^+-n$ diode, an $n^+-p$ diode, 
 **Derivation Summary Table:**
 
 :::{table}
-:class: fixed-table c1-25 c2-25 c3-50
+:class: fixed-table c1-25 c2-25 c3-50 th-slate
 
 | Step / Physical Action | Core Mathematical Expression | Physical Mechanism |
 | :--- | :--- | :--- |
@@ -118,7 +62,6 @@ In an asymmetric one-sided junction (such as a $p^+-n$ diode, an $n^+-p$ diode, 
 :::
 
 :::{dropdown} Step 1: Applying Reverse DC Voltage & Establishing the Depletion Width
-:open:
 
 **Physics of the Space-Charge Region**
 
@@ -314,7 +257,7 @@ This is the **Mott-Schottky relationship**. It shows that for a uniformly doped 
 *   The **$x$-intercept** ($1/C^2 = 0$) identifies the built-in potential $V_{bi}$.
 :::
 
-:::{dropdown} Step 4: Extracting the Local Doping Profile $N(W)$ vs. Depth $W$
+::::{dropdown} Step 4: Extracting the Local Doping Profile $N(W)$ vs. Depth $W$
 
 **Handling Non-Uniform Doping Profiles**
 
@@ -355,8 +298,136 @@ Substituting this identity back into our expression:
 $$1 = \frac{1}{2} q \varepsilon_s A^2 N(W) \frac{d(1/C_{meas}^2)}{dV}$$
 
 Rearranging directly solves for the **local carrier concentration $N(W)$**:
-
+:::{admonition}Key Equation:
 $$N(W) = -\frac{2}{q \varepsilon_s A^2 \left[ \frac{d(1/C_{meas}^2)}{dV} \right]}$$
+:::
 
 By numerically calculating the slope $\frac{d(1/C_{meas}^2)}{dV}$ at each DC voltage step, you obtain $N(W)$. Simultaneously, evaluating $W(V) = \frac{\varepsilon_s A}{C_{meas}(V)}$ at that same voltage provides the corresponding depth coordinate, yielding a continuous, non-destructive depth profile of the active dopants.
+::::
+
+---
+
+### Important Considerations
+
+#### Junction Symmetry and Doping Transition Profile
+
+When analyzing Capacitance-Voltage (C-V) data to extract carrier concentration, the mathematical treatment depends entirely on the physical structure of your junction. There are several distinct theoretical approaches based on the **junction symmetry** and the **doping transition profile**.
+
+::::::{dropdown} 1. Junction Architecture: One-Sided vs. Two-Sided
+
+The first major distinction is whether the depletion region widens into one or both sides of the junction:
+
+:::::{card}
+
+::::{tab-set}
+:::{tab-item} One-Sided Junction
+Applies to: $p^+-n$, $n^+-p$ junctions or Schottky diodes
+* *The Setup*: One side of the junction is doped orders of magnitude more heavily than the other, or a metal-semiconductor contact is used.
+* *The Treatment*: The depletion region extends almost entirely into the lightly doped side. The C-V slope directly yields the **true doping concentration ($N$)** of that lighter side.
 :::
+:::{tab-item} Two-Sided Junction
+Applies to: Symmetric or Moderately Asymmetric p-n junctions
+* *The Setup*: Both sides of the junction have comparable doping levels.
+* *The Treatment*: The depletion region widens into both sides simultaneously. The C-V slope yields an **effective concentration ($N^*$)**, which is the harmonic sum of both sides:
+$$\frac{1}{N^*} = \frac{1}{N_D} + \frac{1}{N_A}$$
+:::
+::::
+:::::
+::::::
+
+
+::::::{dropdown} 2. Doping Profile Type: Abrupt vs. Graded
+
+The second distinction is how the transition from p-type to n-type doping behaves at the metallurgical boundary:
+:::::{card}
+::::{tab-set}
+
+:::{tab-item} Abrupt (Step) Junctions
+* *The Setup*: The doping transitions instantly at the interface (common in molecular beam epitaxy or sharp ion implants).
+* *The Treatment*: The depletion width varies with the square root of voltage. The doping profile is extracted from the local slope of a **$1/C^2$ vs. $V$** plot.
+:::
+:::{tab-item} Linearly Graded Junctions
+* *The Setup*: The doping profile transitions smoothly and linearly across the interface (common in deep thermal diffusion).
+* *The Treatment*: The depletion width varies with the cube root of voltage. The transition rate (grade constant $a$) must be extracted using a **$1/C^3$ vs. $V$** plot.
+:::
+::::
+:::::
+::::::
+
+
+#### Critical Instrumentation and Physical Factors
+
+Beyond the basic junction types, there are critical instrumentation and physical factors that govern whether a C-V measurement is valid. In an idealized physics derivation, we assume a diode acts like a **pure, lossless, mathematical capacitor**. But when an LCR meter connects to a real semiconductor device, it must measure an **impedance vector ($\mathbf{Z}$)** containing both capacitive reactance and resistive loss. 
+
+If leakage current is too high, or if parasitic resistances dominate, the instrument's mathematical model breaks down completely, returning corrupted capacitance values and false doping profiles.
+
+
+:::{dropdown} 3. Ideal I-V Curve Region: Flat and Low Magnitude
+
+To extract doping profiles, the device must remain strictly in the **reverse-bias regime where DC current is negligible ($I_{DC} \approx 0$)**. If the current rises (either by moving into forward bias or by reaching reverse breakdown), the C-V derivation collapses for three physical reasons:
+
+*   **Diffusion Capacitance Swamping:** In forward bias, current is carried by minority carrier injection. This introduces a massive **diffusion capacitance** ($C_{diff} \propto I_{DC}$), which has nothing to do with the depletion width $W$. It completely drowns out the junction depletion capacitance.
+*   **Phase Angle Collapse:** An LCR meter isolates capacitance by detecting an AC current that leads voltage by $90^\circ$ ($\theta \approx -90^\circ$). When significant DC conduction current flows, real resistive conduction dominates ($\theta \to 0^\circ$). The tiny $90^\circ$ capacitive component is lost in instrument phase noise.
+*   **Internal Potential Droop:** If current flows, a significant fraction of your applied DC voltage drops across the neutral bulk and contact resistance ($I \cdot R_s$) rather than across the depletion zone. The true junction potential is no longer $(V_{bi} - V)$, invalidating Poisson's equation.
+
+**Practical Rule:** Always run an **I-V sweep first**. The valid C-V profiling window is strictly restricted to the flat, low-current leakage plateau between forward turn-on and reverse breakdown.
+
+:::
+
+::::::{dropdown} 4. Series ($C_s\text{-}R_s$) vs. Parallel ($C_p\text{-}R_p$) Capacitance Models
+
+An LCR meter only measures two raw electrical quantities: the **total impedance magnitude ($|Z|$)** and the **phase angle ($\theta$)**. 
+
+Because a real semiconductor has both junction capacitance ($C_j$), junction leakage ($R_p$), and bulk/contact series resistance ($R_s$), the instrument cannot solve for all three unknowns simultaneously from a single AC frequency. Instead, the instrument forces you to choose between two simplified two-element equivalent circuit models:
+:::::{card}
+::::{tab-set}
+
+:::{tab-item} Parallel Mode ($C_p\text{-}R_p$)
+*   *Condition:* The junction capacitance is small (high impedance, $1/\omega C \gg R_s$), and the reverse leakage resistance ($R_p$) is the primary source of loss.
+*   *Typical Device:* Small-area diodes, reverse-biased Schottky contacts, MOS capacitors in depletion.
+:::
+:::{tab-item} Series Mode ($C_s\text{-}R_s$)
+*   *Condition:* The junction capacitance is large (low impedance, $1/\omega C \approx R_s$), or the substrate/contact resistance ($R_s$) is significant.
+*   *Typical Device:* Large-area solar cells, thin-film devices with resistive transparent conductive oxides (TCOs).
+:::
+::::
+:::::
+
+**Mathematical Relationship Between $C_s$ and $C_p$**
+The two values reported by the meter are mathematically coupled through the loss:
+
+$$C_s = C_p (1 + D^2)$$
+
+Notice that as long as the loss ($D$) is very small ($D \ll 1$), **$C_s \approx C_p$**, and the choice of model does not significantly skew your extracted doping profile. However, if $D > 0.1$, the two models diverge rapidly, and raw uncorrected data will give conflicting doping densities.
+
+::::::
+
+:::{dropdown} 5. What is Dissipation Factor ($D$) and Why Do We Want It Low?
+
+The **Dissipation Factor ($D$)** (also called the loss tangent, $\tan \delta$) is the ratio of **real resistive power loss** to **reactive capacitive energy stored** during an AC cycle:
+
+$$D = \tan \delta = \frac{\text{Energy Dissipated}}{\text{Energy Stored}} = \frac{1}{Q}$$
+
+Where $\delta = 90^\circ - |\theta|$ is the loss angle (how far the current deviates from an ideal $90^\circ$ capacitive lead).
+
+Depending on the measurement model selected:
+*   In **Parallel Mode ($C_p\text{-}R_p$):** $D = \frac{1}{\omega R_p C_p}$
+*   In **Series Mode ($C_s\text{-}R_s$):** $D = \omega R_s C_s$
+
+**Why Must $D$ Be Low ($D < 0.1$)?**
+1.  **Direct Indicator of Measurement Validity:** An ideal capacitor has $D = 0$ ($\theta = -90^\circ$). If $D$ is small ($D < 0.05\text{–}0.1$), more than 99% of the measured AC current is pure capacitive displacement current. 
+2.  **Prevents Artifact "Doping Spikes":** When $D$ climbs above $0.1$ (for instance, as reverse breakdown approaches and $R_p$ drops, or if frequency is too high and $R_s$ dominates), the meter's extraction formulas begin mixing resistive phase errors into the calculated capacitance. 
+3.  **The $1/C^2$ Derivative Distortion:** Because doping concentration depends on the derivative $\frac{d(1/C^2)}{dV}$, even a small, bias-dependent rise in $D$ will distort the slope of $1/C^2$, creating fictitious "peaks" or "depletion steps" in the calculated carrier profile that are purely instrumental artifacts.
+
+:::
+
+
+#### Fundamental Physical Limits
+
+*   **The Debye Length Limit ($L_D$):** You cannot profile doping with infinite spatial resolution. Free carriers diffuse slightly into the depletion region, smearing the apparent doping profile over approximately 3 extrinsic Debye lengths:
+    $$L_D = \sqrt{\frac{\varepsilon_s k_B T}{q^2 N}}$$
+*   **Measurement Frequency:** C-V is typically run at a high frequency ($1\text{ MHz}$). If your semiconductor has deep defect states (traps), these traps cannot respond at $1\text{ MHz}$, meaning you only measure shallow active dopants. At low frequency (quasi-static), both traps and dopants respond, altering the apparent concentration profile.
+*   **The MOS Capacitor (MOSCAP) Exception:** If you are profiling a MOS structure rather than a p-n or Schottky diode, you must ensure the device stays strictly in the **depletion regime** during the sweep. If the voltage sweeps into accumulation or strong inversion, minority carriers or surface accumulation layers form, invalidating the simple depletion approximation math.
+
+
+---
