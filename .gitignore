@@ -1,3 +1,5 @@
 # MyST build outputs
 _build
 .DS_Store
+_static/.DS_Store
+.DS_Store

@@ -1,0 +1,4 @@
+Dependencies:
+-Python=3.14
+-nodejs
+-jupyter-book
