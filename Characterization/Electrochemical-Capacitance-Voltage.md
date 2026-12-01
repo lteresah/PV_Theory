@@ -132,7 +132,7 @@ The dissolution valence $(z)$ represents the number of elementary charges transf
 In solid-state C-V, contact area $(A)$ is set lithographically by a metal pad.  In ECV, the area is defined entirely by a rubber o-ring compressed against the wafer.
 * **Edge Meniscus & Chemical Creep:** The electrolyte often creeps slightly under the inner lip of the compressed o-ring, making the real electrical contact area larger than the nominal mechanical aperture ($A_{actual} > A_{nominal}$).
 * **Geometric Error Propagation:** According to the Mott-Schottky profiling equation:
-$$ N(W)\propto \frac{1}{A^2} \qquad W\proptoA $$
+$$ N(W)\propto \frac{1}{A^2} \qquad W\propto A $$
 Because carrier concentration scales as $\frac{1}{A^2}$, a mere 5% error in your seal diameter produces an uncalibrated 10% error in depth and a massive 20% error in extracted doping concentration.
 * **Clamping Pressure:** Inconsistent torque on the electrocheical cell clamping screws will change o-ring deformation, altering the contact area from run to run.
 :::

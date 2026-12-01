@@ -255,6 +255,8 @@ aside[class*="admonition"],
 .custom-table th {
   background-color: var(--bg, auto) !important;
   color: var(--fg, #ffffff) !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
   border-bottom: 2px solid var(--border, var(--pv-table-border)) !important;
 }
 
