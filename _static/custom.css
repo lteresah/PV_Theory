@@ -1,8 +1,108 @@
-/* ----------------- HEADER OVERRIDE SECTION ------------------------- */
+/* =============================================================================================== */
+/* ------------------------------- CSS COLOR VARIABLES SECTION ----------------------------------- */
+/* =============================================================================================== */
+
+/* ----------------------------------
+   1. MASTER THEME COLORS
+   ---------------------------------- */
+
+/* ☀️ Light Mode Master Colors (Edit your light mode colors here!) */
+:root {
+    /* Header Settings (Light Mode) */
+    --header-light: #004d73;           
+    --subheader-light: #004d73e6;     
+    --head-border-light: #000000; 
+    /* Table Settings (Light Mode) */   
+    --table-bg-light: #006191;
+    --table-border-light: #000000;          
+    /* Dropdown Settings (Light Mode) */     
+    --dropdown-bg-light: #0073ad;       
+    --dropdown-text-light: #ffffff;     
+    --dropdown-hover-light: #005f8f;    
+    /* Admonition Settings (Light Mode) */
+    --admonition-bg-light: #006191;
+    /* Card/Border Shadow Settings (Light Mode) */
+    --card-border-light: #787878;
+    --card-shadow-light: rgba(0, 0, 0, 0.205); /* Soft, light shadow */
+
+}
+
+/* 🌙 Dark Mode Master Colors (Edit your dark mode colors here!) */
+:root {
+    /* Header Settings (Dark Mode) */
+    --header-dark: #0071a9;            
+    --subheader-dark: #0071a9dd;      
+    --head-border-dark: #ffffff;            
+    /* Table Settings (Dark Mode) */ 
+    --table-bg-dark: #00283d;
+    --table-border-dark: #ffffff; 
+    /* Dropdown Settings (Dark Mode) */        
+    --dropdown-bg-dark: #1e293b;        
+    --dropdown-text-dark: #f1f5f9;      
+    --dropdown-hover-dark: #334155;    
+     /* Admonition Settings (Light Mode) */
+    --admonition-bg-dark: #00283d; 
+    /* Card/Border Shadow Settings (Dark Mode) */
+    --card-border-dark: #444444;      /* Dark slate border */
+    --card-shadow-dark: rgba(0, 0, 0, 0.4);  /* Deep, dark shadow */
+
+}
+
+/* =============================================================================================== */
+/* 2. DYNAMIC COMPILER BINDINGS (Do not edit: links your masters to the compiler triggers)
+   =============================================================================================== */
+
+/* Default / Active Light Mode Bindings */
+:root,
+html[data-theme="light"],
+html.light {
+    /* Header Settings */
+    --pv-header: var(--header-light);
+    --pv-subheader: var(--subheader-light);
+    --pv-head-border: var(--head-border-light);
+    /* Table Settings */
+    --pv-table-bg: var(--table-bg-light);
+    --pv-table-border: var(--table-border-light);
+    /* Dropdown Settings */
+    --pv-dropdown-bg: var(--dropdown-bg-light);
+    --pv-dropdown-text: var(--dropdown-text-light);
+    --pv-dropdown-hover: var(--dropdown-hover-light);
+    /* Card/Amonition Settings */
+    --pv-card-border: var(--card-border-light);
+    --pv-card-shadow: var(--card-shadow-light);
+    --pv-admon-bg: var(--admonition-bg-light);
+}
+
+/* Default Dark Mode (Media Query) */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not(.light) {
+         /* Header Settings */
+        --pv-header: var(--header-dark);
+        --pv-subheader: var(--subheader-dark);
+        --pv-head-border: var(--head-border-dark);
+        /* Table Settings */
+        --pv-table-bg: var(--table-bg-dark);
+        --pv-table-border: var(--table-border-dark);
+        /* Dropdown Settings */
+        --pv-dropdown-bg: var(--dropdown-bg-dark);
+        --pv-dropdown-text: var(--dropdown-text-dark);
+        --pv-dropdown-hover: var(--dropdown-hover-dark);
+        /* Card/Amonition Settings */
+        --pv-card-border: var(--card-border-dark);
+        --pv-card-shadow: var(--card-shadow-dark);
+        --pv-admon-bg: var(--admonition-bg-dark);
+    }
+}
+
+
+/* =============================================================================================== */
+/* ----------------- HEADER OVERRIDE SECTION (DYNAMICALLY ADAPTIVE) ------------------------------ */
+/* =============================================================================================== */
+
 /* Automatically style all Level 1 (#) Headers with a blue vertical bar */
 h1 {
-    color: #007fbe !important;      /* Clean Blue text */
-    border-bottom: 2px solid #007fbe; /* Soft horizontal divider line */
+    color: var(--pv-header) !important;      /* Clean Blue text */
+    border-bottom: 1px solid var(--pv-header); /* Soft horizontal divider line */
     padding-bottom: 6px;
     margin-top: 0px !important;
     margin-bottom: 0px !important;
@@ -10,12 +110,11 @@ h1 {
 
 /* Automatically style all Level 2 (##) Headers with a blue vertical bar */
 h2 {
-    color: #007fbe !important;      /* Clean Blue text */
-    /*  AUTOMATIC DIVIDER ABOVE: */
-    border-top: 1px solid #cbd5e1 !important;    /* Clean grey divider line */
+    color: var(--pv-header) !important;      /* Clean Blue text */
+    /* AUTOMATIC DIVIDER ABOVE: */
+    border-top: 0.5px solid var(--pv-head-border) !important;    /* Clean divider line */
     padding-top: 25px !important;                 /* Padding inside the line */
     margin-top: 45px !important;                  /* Margin above the line to push it away */
-    
     padding-bottom: 6px;
     margin-bottom: 15px !important;
 }
@@ -25,7 +124,7 @@ h2::before {
     display: inline-block;
     width: 3px;
     height: 1.1em;
-    background-color: #007fbe;       /* Blue accent block */ 
+    background-color: var(--pv-header);       /* Blue accent block */ 
     margin-right: 10px;
     vertical-align: -0.15em;
     border-radius: 3px;
@@ -33,119 +132,155 @@ h2::before {
 
 /* Automatically style all Level 3 (###) Headers */
 h3 {
-    color: #007fbec5 !important;
+    color: var(--pv-subheader) !important;
     margin-top: 25px !important;
     margin-bottom: 10px !important;
 }
+
+/* Automatically style all Level 4 (####) Headers */
+h4 {
+    color: var(--pv-subheader) !important;
+}
+h4::before {
+    content: "▶";
+    margin-right: 10px;
+    vertical-align: 0.00em;
+    border-radius: 3px;
+}
+
 /* =============================================================================================== */
-/* ---------------------- MYST DIRECTIVE OVERRIDE SECTION ----------------------------------*/
+/* ---------------------- MYST DIRECTIVE OVERRIDE SECTION ---------------------------------------- */
+/* =============================================================================================== */
 
-
-/* -----------  Clickable Dropdown Styling  --------------------- */
+/* ----------- Clickable Dropdown Styling --------------------- */
 details summary {
     font-size: 1rem !important;          /* Adjust the title font size */
-    background-color: #1b567430 !important;  /* Light grey/blue background */
+    background-color: var(--pv-dropdown-bg) !important;  /* Clean, un-truncated variable */
+    color: var(--pv-dropdown-text) !important;           /* Responsive text */
     padding: 6px 12px !important;         /* Breathing room inside the bar */
     border-radius: 6px !important;         /* Rounded corners */
     font-weight: 500 !important;           /* Semi-bold text */
     cursor: pointer !important;            /* Pointer hand icon on hover */
 }
 
-/* 1. Global Font Size & Padding for the Title Bar */
-.admonition > .admonition-title,
-aside[class*="admonition"] > .admonition-title,
-aside[class*="admonition"] > header,
-.admonition header {
-    font-size: 1rem !important;        /* Title size */
-    font-weight: 700 !important;
-    padding: 8px 12px !important;
+/* Force dropdown children and icons to inherit the correct dark/light color */
+details summary,
+details summary span,
+details summary p,
+details summary h4,
+details summary h5,
+details summary strong {
+    color: var(--pv-dropdown-text) !important;
 }
 
-/* Ensure any nested spans, bold tags, or icons scale to match */
-.admonition > .admonition-title *,
-aside[class*="admonition"] > .admonition-title * {
-    font-size: 1.25rem !important;
-} 
-/*---------------------------------------------------------------------------- */
+details summary svg,
+details summary svg path {
+    fill: var(--pv-dropdown-text) !important;
+    stroke: var(--pv-dropdown-text) !important;
+}
+
+details summary:hover {
+    background-color: var(--pv-dropdown-hover) !important;
+}
+
+/* ----------- Global Admonition Sizing & Color Overrides --------------------- */
+/* Change text title size */
+.myst-admonition-header-text {
+  font-size: 1rem !important;
+  color: #ffffff !important;
+}
+/* Change title background color*/
+.myst-admonition-header {
+  background-color: var(--pv-admon-bg) !important;
+}
+/* Change the icon color for all admonitions */
+.myst-admonition-header-icon {
+  color: #ffffff !important;
+}
+
+/* ----------------------- Admonition/Card Borders --------------------------- */
+/* Force all MyST V2 cards to use your responsive borders and shadows */
+aside[class*="card"],
+div[class*="card"],
+.card,
+aside[class*="admonition"],
+.admonition {
+    border: 0.5px solid var(--pv-card-border) !important;
+    box-shadow: 0 4px 12px var(--pv-card-shadow) !important;
+}
+
+/* 2. Remove the border ONLY from the inner card-header */
+.card-header,
+[class*="card"] header,
+[class*="card"] [class*="title"] {
+    border: none !important;
+    box-shadow: none !important;
+}
 
 
-/* ======================================================================================== */
+/* =============================================================================================== */
+/* ----------------------- CUSTOM PIPE AND LINE TABLE COMPOSITIONS SECTION ------------------------------------- */
+/* =============================================================================================== */
+/*                    IMPORTANT NOTE: PIPE does NOT let you resize images.  LINE does.           *
 
-/* ----------Base setup for any custom-sized table---------------- */
 
-.fixed-table table {
+/* Base table setup */
+.custom-table {
+  width: var(--w, 100%);
+  margin: 0 auto;
+  margin-bottom: 1.5rem
+}
+.custom-table table {
   table-layout: fixed;
   width: 100%;
 }
 
-/* Column 1 widths */
-.c1-10 th:nth-child(1), .c1-10 td:nth-child(1) { width: 10%; }
-.c1-15 th:nth-child(1), .c1-15 td:nth-child(1) { width: 15%; }
-.c1-20 th:nth-child(1), .c1-20 td:nth-child(1) { width: 20%; }
-.c1-25 th:nth-child(1), .c1-25 td:nth-child(1) { width: 25%; }
-.c1-30 th:nth-child(1), .c1-30 td:nth-child(1) { width: 30%; }
-.c1-35 th:nth-child(1), .c1-35 td:nth-child(1) { width: 35%; }
-.c1-40 th:nth-child(1), .c1-40 td:nth-child(1) { width: 40%; }
-.c1-45 th:nth-child(1), .c1-45 td:nth-child(1) { width: 45%; }
-.c1-50 th:nth-child(1), .c1-50 td:nth-child(1) { width: 50%; }
+/* Column width utilities */
+.c1-20 { --c1: 20%; } .c1-25 { --c1: 25%; } .c1-30 { --c1: 30%; } .c1-40 { --c1: 40%; } .c1-50 { --c1: 50%; }
+.c2-20 { --c2: 20%; } .c2-25 { --c2: 25%; } .c2-30 { --c2: 30%; } .c2-40 { --c2: 40%; } .c2-50 { --c2: 50%; } .c2-60 { --c2: 60%; }
+.c3-20 { --c3: 20%; } .c3-25 { --c3: 25%; } .c3-30 { --c3: 30%; } .c3-40 { --c3: 40%; } .c3-50 { --c3: 50%; } .c3-60 { --c3: 60%; }
 
-/* Column 2 widths */
-.c2-10 th:nth-child(2), .c2-10 td:nth-child(2) { width: 10%; }
-.c2-15 th:nth-child(2), .c2-15 td:nth-child(2) { width: 15%; }
-.c2-20 th:nth-child(2), .c2-20 td:nth-child(2) { width: 20%; }
-.c2-25 th:nth-child(2), .c2-25 td:nth-child(2) { width: 25%; }
-.c2-30 th:nth-child(2), .c2-30 td:nth-child(2) { width: 30%; }
-.c2-35 th:nth-child(2), .c2-35 td:nth-child(2) { width: 35%; }
-.c2-40 th:nth-child(2), .c2-40 td:nth-child(2) { width: 40%; }
-.c2-45 th:nth-child(2), .c2-45 td:nth-child(2) { width: 45%; }
-.c2-50 th:nth-child(2), .c2-50 td:nth-child(2) { width: 50%; }
-.c2-60 th:nth-child(2), .c2-60 td:nth-child(2) { width: 60%; }
+.custom-table th:nth-child(1), .custom-table td:nth-child(1) { width: var(--c1, auto); }
+.custom-table th:nth-child(2), .custom-table td:nth-child(2) { width: var(--c2, auto); }
+.custom-table th:nth-child(3), .custom-table td:nth-child(3) { width: var(--c3, auto); }
 
-/* Column 3 widths */
-.c3-10 th:nth-child(3), .c3-10 td:nth-child(3) { width: 10%; }
-.c3-15 th:nth-child(3), .c3-15 td:nth-child(3) { width: 15%; }
-.c3-20 th:nth-child(3), .c3-20 td:nth-child(3) { width: 20%; }
-.c3-25 th:nth-child(3), .c3-25 td:nth-child(3) { width: 25%; }
-.c3-30 th:nth-child(3), .c3-30 td:nth-child(3) { width: 30%; }
-.c3-35 th:nth-child(3), .c3-35 td:nth-child(3) { width: 35%; }
-.c3-40 th:nth-child(3), .c3-40 td:nth-child(3) { width: 40%; }
-.c3-45 th:nth-child(3), .c3-45 td:nth-child(3) { width: 45%; }
-.c3-50 th:nth-child(3), .c3-50 td:nth-child(3) { width: 50%; }
-.c3-60 th:nth-child(3), .c3-60 td:nth-child(3) { width: 60%; }
+/* Header color themes */
+.th-pv    { --bg: var(--pv-table-bg); --border: var(--pv-table-border); }
+.th-blue  { --bg: #007fbe; --border: #005680; }
+.th-amber { --bg: #ce8810; --border: #8c5c0a; }
+.th-green { --bg: #10b981; --border: #047857; }
+.th-slate { --bg: #334155; --border: #1e293b; }
+.th-grey  { --bg: #f1f5f9; --fg: #0f172a; --border: #cbd5e1; }
 
-/* Blue Theme */
-.th-blue th {
-    background-color: #007fbe !important;
-    color: #ffffff !important;            
-    border-bottom: 2px solid #005680 !important;
+.custom-table th {
+  background-color: var(--bg, auto) !important;
+  color: var(--fg, #ffffff) !important;
+  border-bottom: 2px solid var(--border, var(--pv-table-border)) !important;
 }
 
-/* Orange Theme */
-.th-amber th {
-    background-color: #ce8810 !important;
-    color: #ffffff !important;            
-    border-bottom: 2px solid #8c5c0a !important;
+/* Optional: Image width utilities for pipe tables */
+.img-70 { --img-w: 70%; }
+.img-80 { --img-w: 80%; }
+.img-90 { --img-w: 90%; }
+.img-100 { --img-w: 100%; }
+
+
+.custom-table td img {
+  width: var(--img-w, auto);
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
 }
 
-/* 💚 Green Theme (Methodology, Success Steps, Pro Tips) */
-.th-green th {
-    background-color: #10b981 !important; /* Emerald Green */
-    color: #ffffff !important;            /* White Text */
-    border-bottom: 2px solid #047857 !important;
+/* Custom Text/Element Alignment */
+.aln-left { --align: left; }
+.aln-center { --align: center; }
+.aln-right  { --align: right; }
+
+.custom-table th,
+.custom-table td {
+  text-align: var(--align, left) !important;
+  vertical-align: middle !important;
 }
 
-/* 🖤 Dark Slate Theme (Formal Theory, Reference Tables) */
-.th-slate th {
-    background-color: #334155 !important; /* Cool Charcoal/Slate */
-    color: #ffffff !important;            /* White Text */
-    border-bottom: 2px solid #1e293b !important;
-}
-
-/* 🤍 Light Grey Theme (Minimalist, Low-Emphasis) */
-.th-grey th {
-    background-color: #f1f5f9 !important; /* Clean Light Grey */
-    color: #0f172a !important;            /* Dark Slate Text for high contrast */
-    border-bottom: 2px solid #cbd5e1 !important;
-}
-
-/*-------------------------------------------------------------------*/

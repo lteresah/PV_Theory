@@ -1,22 +1,34 @@
-# What This Is
-This is an interactive handbook of all the theory related to photovoltaics that I have come across in my career.  It is written and organized in a way that helps me, _personally_, best understand its contents.  Although not written with the intent, I hope the handbook is useful to others as well.
+# Introduction
+```{image} /_static/Images/Logos/PVTheory_Logo.png
+:width: 60%
+:align: center
+```
 
-The theory covered in this handbook is relavent to my experience(s) at:
-<table style="width: 75%; margin: 0 auto; border-collapse: collapse; border: 1px solid #cbd5e1; table-layout: fixed;">
-  <thead>
-    <tr style="background-color: #1e3a8a; color: #ffffff;">
-      <th style="width: 50%; text-align: center; padding: 2px 12px; border-right: 1px solid #cbd5e1;">Institution</th>
-      <th style="width: 50%; text-align: center; padding: 2px 12px;">Role</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="padding: 0px 12px; vertical-align: middle; border-right: 1px solid #cbd5e1;">
-        <img src="../_static/Images/Logos/NLR_WhiteHorizLogo.png" alt="NLR Logo" width="100%" />
-      </td>
-      <td style="padding: 0x 12px; vertical-align: middle; text-align: center;">Technologist II</td>
-    </tr>
-  </tbody>
-</table>
+## ✓ What This Is
+This is a living, **interactive handbook** of all the theory related to photovoltaics that I have come across in my career _AND_ was lucky enough to have the time to study.  It is written and organized in a way that helps _ME_ best understand its contents.  Although not written with the intent, I hope the handbook is useful to others as well.
+
+Unless otherwise noted, assume this is a **WORK IN PROGRESS**.
+>_You might see no pages..._
+> >_You might see a million..._
+> > >_You might even find code gibberish..._
+> > > >_Who knows?..._
+
+The theory covered in this handbook relates to my experience(s) at:
+:::{list-table}
+:header-rows: 1
+:class: custom-table th-pv c1-25 c2-25 c3-50 img-80 aln-center
+
+* - Institution
+  - Role
+* - ![NLR Logo](/_static/Images/Logos/NLR_WhiteHorizLogo.png)
+  - Technologist II
+
+:::
+
+
+
+## ✗ What This Isn't
+
+This is **_NOT_ a highly vetted, peer reviewed, official textbook** of any kind.  My formal education was _not_ in semiconductor physics, and most of the stuff written here was explained to me by AI.  Because AI hallucinates, it's almost _certain_ that some information in this handbook is inaccurate.  Read with discretion and confirm the truth before using any information presented in this handbook.
 
 

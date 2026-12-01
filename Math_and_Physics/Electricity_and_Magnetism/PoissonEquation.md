@@ -1,4 +1,4 @@
-### 🌌 What is Poisson's Equation?
+# Poisson's Equation
 
 At its physical core, **Poisson's Equation** is one of the fundamental field equations of electromagnetism (derived directly from Maxwell's first equation / Gauss's Law). It mathematically describes how **electric charge distributions** physically create **electrostatic potentials (voltages)** in space.
 
@@ -11,9 +11,8 @@ $$\frac{d^2\phi(x)}{dx^2} = -\frac{\rho(x)}{\varepsilon_s}$$
 *   **$\rho(x)$**: The local charge density ($\text{C/cm}^3$) at that position.
 *   **$\varepsilon_s$**: The permittivity of the material.
 
----
 
-### 🔍 Why Are We Solving It?
+## Why We Solve It
 
 In semiconductor characterization, **we cannot physically insert a microscopic probe** inside a operating diode to measure its depletion width ($W$) or count how many dopant atoms there are at a specific depth. 
 

@@ -14,14 +14,23 @@ project:
   # To autogenerate a Table of Contents, run "jupyter book init --write-toc"
   toc:
     - title: Introduction
-      file: Introduction/Intro.md
+    - file: Introduction/Intro.md
     - title: Characterization
       children:
         - file: Characterization/Capacitance-Voltage.md
-    
+        - file: Characterization/Electrochemical-Capacitance-Voltage.md
+    - title: Math and Physics
+      children:
+        - title: E&M
+          children:
+           - file: Math_and_Physics/Electricity_and_Magnetism/PoissonEquation.md
+           - file: Math_and_Physics/Electricity_and_Magnetism/LCRMeter.md
+             title: LCR Meters
+      
 site:
   template: book-theme
   options:
     style: _static/custom.css
-  #   favicon: favicon.ico
-  #   logo: site_logo.png
+    logo: _static/Images/Logos/PVTheory_Logo.png
+    logo_text: ""
+    logo_alt: PVTheory
